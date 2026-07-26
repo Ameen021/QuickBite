@@ -1,0 +1,546 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickBite Prototype</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div id="introScreen" class="intro-screen">
+        <div class="intro-content">
+            <div class="intro-logo">QB</div>
+            <h1>QuickBite</h1>
+            <p>Food Delivery App</p>
+            <span>High-Fidelity Prototype</span>
+        </div>
+    </div>
+
+    <div class="phone">
+
+        <section id="home" class="screen active">
+            <header class="top-header">
+                <div>
+                    <h1>QuickBite</h1>
+                    <p>Fast food delivery made simple</p>
+                </div>
+                <span class="profile-circle">QB</span>
+            </header>
+
+            <div class="search-box">
+                <input id="searchInput" type="text" placeholder="Search burgers, pizza, sushi..."
+                    oninput="searchRestaurants()" />
+            </div>
+
+            <h2>Popular Categories</h2>
+            <p class="small-text">Showing a few popular categories first to keep the home page simple.</p>
+
+            <div class="categories">
+                <button onclick="filterCategory('burger')">Burgers</button>
+                <button onclick="filterCategory('pizza')">Pizza</button>
+                <button onclick="filterCategory('pasta')">Pasta</button>
+                <button onclick="filterCategory('chicken')">Chicken</button>
+                <button onclick="filterCategory('sushi')">Sushi</button>
+                <button class="surprise-btn" onclick="showScreen('surprise')">Surprise Me</button>
+            </div>
+
+            <button class="secondary-wide-btn" onclick="toggleMoreCategories()">More Categories</button>
+
+            <div id="moreCategories" class="more-categories hidden">
+                <button onclick="filterCategory('indian')">Indian</button>
+                <button onclick="filterCategory('healthy')">Healthy</button>
+                <button onclick="filterCategory('dessert')">Dessert</button>
+                <button onclick="filterCategory('coffee')">Coffee</button>
+            </div>
+
+            <div class="portal-buttons">
+                <button onclick="showScreen('restaurantDashboard')">Restaurant View</button>
+                <button onclick="showScreen('driverDashboard')">Driver View</button>
+            </div>
+
+            <div class="section-row">
+                <h2>Popular Restaurants</h2>
+                <button class="clear-btn" onclick="showAllRestaurants()">Show all</button>
+            </div>
+
+            <p id="filterMessage" class="small-text"></p>
+
+            <div id="restaurantList">
+                <div class="restaurant-card" data-category="burger" data-name="burger house burgers fries american"
+                    onclick="openRestaurant('burger')">
+                    <div class="restaurant-image">🍔</div>
+                    <div>
+                        <h3>Burger House</h3>
+                        <p>⭐ 4.7 • 20-30 min • From $9.99</p>
+                        <p class="small-text">$2.99 delivery • Burgers, fries, drinks</p>
+                    </div>
+                </div>
+
+                <div class="restaurant-card" data-category="pizza"
+                    data-name="pizza corner wings pasta pepperoni italian" onclick="openRestaurant('pizza')">
+                    <div class="restaurant-image">🍕</div>
+                    <div>
+                        <h3>Pizza Corner</h3>
+                        <p>⭐ 4.5 • 25-35 min • From $10.99</p>
+                        <p class="small-text">$1.99 delivery • Pizza, wings, pasta</p>
+                    </div>
+                </div>
+
+                <div class="restaurant-card" data-category="pasta"
+                    data-name="pasta palace spaghetti alfredo noodles italian" onclick="openRestaurant('pasta')">
+                    <div class="restaurant-image">🍝</div>
+                    <div>
+                        <h3>Pasta Palace</h3>
+                        <p>⭐ 4.6 • 25-35 min • From $11.99</p>
+                        <p class="small-text">$2.49 delivery • Pasta, spaghetti, alfredo</p>
+                    </div>
+                </div>
+
+                <div class="restaurant-card" data-category="sushi" data-name="sushi express rolls salmon tuna asian"
+                    onclick="openRestaurant('sushi')">
+                    <div class="restaurant-image">🍣</div>
+                    <div>
+                        <h3>Sushi Express</h3>
+                        <p>⭐ 4.8 • 30-40 min • From $10.99</p>
+                        <p class="small-text">$3.49 delivery • Sushi, rolls, miso soup</p>
+                    </div>
+                </div>
+
+                <div class="restaurant-card" data-category="chicken"
+                    data-name="crispy chicken wings sandwich halal american" onclick="openRestaurant('chicken')">
+                    <div class="restaurant-image">🍗</div>
+                    <div>
+                        <h3>Crispy Chicken</h3>
+                        <p>⭐ 4.6 • 20-30 min • From $9.49</p>
+                        <p class="small-text">$2.49 delivery • Chicken, wings, sandwiches</p>
+                    </div>
+                </div>
+
+                <div class="restaurant-card" data-category="indian" data-name="spice route butter chicken bowl indian"
+                    onclick="openRestaurant('indian')">
+                    <div class="restaurant-image">🍛</div>
+                    <div>
+                        <h3>Spice Route</h3>
+                        <p>⭐ 4.4 • 30-40 min • From $13.99</p>
+                        <p class="small-text">$2.99 delivery • Indian bowls and curry</p>
+                    </div>
+                </div>
+
+                <div class="restaurant-card" data-category="healthy" data-name="green bowl healthy salad vegetarian"
+                    onclick="openRestaurant('healthy')">
+                    <div class="restaurant-image">🥗</div>
+                    <div>
+                        <h3>Green Bowl</h3>
+                        <p>⭐ 4.5 • 20-30 min • From $10.49</p>
+                        <p class="small-text">$2.49 delivery • Salads, bowls, vegetarian</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="surprise" class="screen">
+            <button class="back-btn" onclick="showScreen('home')">← Back</button>
+
+            <div class="surprise-header">
+                <h2>Surprise Me 🍽️</h2>
+                <p>Answer a few quick questions. QuickBite will recommend a popular order with price and delivery time.
+                </p>
+            </div>
+
+            <div class="option-box">
+                <h3>1. How hungry are you?</h3>
+                <label><input type="radio" name="hungerLevel" value="very" checked /> Very hungry — choose something
+                    fast and popular</label>
+                <label><input type="radio" name="hungerLevel" value="normal" /> Normal — I can compare options</label>
+            </div>
+
+            <div class="option-box">
+                <h3>2. How fast do you want the food?</h3>
+                <select id="speedChoice">
+                    <option value="15">Very fast: around 15 minutes</option>
+                    <option value="25" selected>Normal: around 25 minutes</option>
+                    <option value="35">I can wait: around 35 minutes</option>
+                </select>
+            </div>
+
+            <div class="option-box">
+                <h3>3. What is your budget?</h3>
+                <select id="budgetChoice">
+                    <option value="low">Under $12</option>
+                    <option value="medium" selected>$12 - $16</option>
+                    <option value="high">$16+</option>
+                    <option value="any">Price does not matter</option>
+                </select>
+            </div>
+
+            <div class="option-box">
+                <h3>4. What cuisine do you prefer?</h3>
+                <select id="cuisineChoice">
+                    <option value="american">American</option>
+                    <option value="italian">Italian</option>
+                    <option value="asian">Asian</option>
+                    <option value="indian">Indian</option>
+                    <option value="any" selected>Anything popular</option>
+                </select>
+            </div>
+
+            <div class="option-box">
+                <h3>5. Any dietary preference?</h3>
+                <select id="dietChoice">
+                    <option value="none" selected>No preference</option>
+                    <option value="halal">Halal preferred</option>
+                    <option value="vegetarian">Vegetarian preferred</option>
+                </select>
+            </div>
+
+            <button class="primary-btn" onclick="generateSurprise()">Find My Surprise Order</button>
+        </section>
+
+        <section id="surpriseResult" class="screen">
+            <button class="back-btn" onclick="showScreen('surprise')">← Back</button>
+
+            <h2>Your Surprise Order 🎉</h2>
+            <p class="small-text">Based on your answers and popular orders from last week.</p>
+
+            <div class="recommendation-card">
+                <div id="surpriseEmoji" class="recommendation-image">🍔</div>
+                <div>
+                    <h3 id="surpriseItemName">Classic Burger Combo</h3>
+                    <p id="surpriseRestaurant">Burger House</p>
+                    <p id="surpriseReason" class="small-text">Popular with hungry users who wanted fast food.</p>
+                    <div class="recommendation-meta">
+                        <strong id="surprisePrice">$12.99</strong>
+                        <span id="surpriseTime">20-25 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="option-box">
+                <h3>Why this was selected</h3>
+                <p id="surpriseExplanation">This item was popular last week and matches your preferences.</p>
+            </div>
+
+            <button class="primary-btn" onclick="acceptSurpriseOrder()">Accept Surprise Order</button>
+            <button class="secondary-wide-btn" onclick="showScreen('surprise')">Try Again</button>
+        </section>
+
+        <section id="menu" class="screen">
+            <button class="back-btn" onclick="showScreen('home')">← Back</button>
+
+            <div class="banner">
+                <h2 id="restaurantName">Burger House</h2>
+                <p id="restaurantInfo">⭐ 4.7 • Burgers • 20-30 min</p>
+            </div>
+
+            <h2>Menu</h2>
+            <div id="menuItems"></div>
+        </section>
+
+        <section id="customize" class="screen">
+            <button class="back-btn" onclick="showScreen('menu')">← Back</button>
+
+            <div id="itemEmoji" class="item-hero">🍔</div>
+            <h2 id="itemName">Classic Burger</h2>
+            <p id="itemDescription" class="small-text">Customize your meal before adding it to your cart.</p>
+            <p class="price-highlight">Price: <strong id="customizePrice">$9.99</strong></p>
+
+            <div class="option-box">
+                <h3>Choose size</h3>
+                <label><input type="radio" name="size" checked /> Regular</label>
+                <label><input type="radio" name="size" /> Large +$2.00</label>
+            </div>
+
+            <div class="option-box">
+                <h3>Add extras</h3>
+                <label><input type="checkbox" /> Extra cheese +$1.00</label>
+                <label><input type="checkbox" /> Extra sauce</label>
+                <label><input type="checkbox" /> No onions</label>
+            </div>
+
+            <div class="option-box">
+                <h3>Special instructions</h3>
+                <textarea id="specialInstructions" placeholder="Example: no onions, extra napkins..."></textarea>
+            </div>
+
+            <button id="addToCartButton" class="primary-btn" onclick="addToCart()">Add to Cart</button>
+        </section>
+
+        <section id="cart" class="screen">
+            <button class="back-btn" onclick="showScreen('customize')">← Back</button>
+
+            <h2>Your Cart</h2>
+
+            <div class="cart-item">
+                <div>
+                    <h3 id="cartItemName">Classic Burger</h3>
+                    <p>Regular size</p>
+                </div>
+                <strong id="cartItemPrice">$9.99</strong>
+            </div>
+
+            <div class="price-row">
+                <span>Subtotal</span>
+                <span id="subtotal">$9.99</span>
+            </div>
+
+            <div class="price-row">
+                <span>Delivery fee</span>
+                <span>$2.99</span>
+            </div>
+
+            <div class="price-row">
+                <span>Tax</span>
+                <span id="tax">$1.69</span>
+            </div>
+
+            <div class="price-row total">
+                <span>Total</span>
+                <span id="total">$14.67</span>
+            </div>
+
+            <button class="primary-btn" onclick="showScreen('checkout')">Checkout</button>
+        </section>
+
+        <section id="checkout" class="screen">
+            <button class="back-btn" onclick="showScreen('cart')">← Back</button>
+
+            <h2>Checkout</h2>
+
+            <div class="option-box">
+                <h3>Delivery Address</h3>
+                <p>4700 Keele St, Toronto, ON</p>
+                <button class="secondary-btn">Change</button>
+            </div>
+
+            <div class="option-box">
+                <h3>Payment Method</h3>
+                <p>Visa ending in 1234</p>
+                <button class="secondary-btn">Change</button>
+            </div>
+
+            <div class="option-box">
+                <h3>Order Summary</h3>
+                <p id="checkoutItem">Classic Burger</p>
+                <p>Total: <strong id="checkoutTotal">$14.67</strong></p>
+            </div>
+
+            <button class="primary-btn" onclick="placeCustomerOrder()">Place Order</button>
+        </section>
+
+        <section id="tracking" class="screen">
+            <h2>Order Confirmed 🎉</h2>
+            <p id="trackingText" class="small-text">Your order is on the way.</p>
+
+            <div id="customerNotificationBox" class="customer-notification hidden">
+                <h3>Customer Notification</h3>
+                <p id="customerNotificationText">Waiting for updates...</p>
+            </div>
+
+            <div class="tracking-box">
+                <div class="step completed">✓ Order placed</div>
+                <div id="trackingRestaurantStep" class="step">○ Restaurant accepted</div>
+                <div id="trackingDriverStep" class="step">○ Driver accepted</div>
+                <div id="trackingArrivedStep" class="step">○ Driver arrived at restaurant</div>
+                <div id="trackingReadyStep" class="step">○ Ready for pickup</div>
+                <div id="trackingPickupStep" class="step">○ Driver picked up order</div>
+                <div id="trackingDeliveredStep" class="step">○ Delivered</div>
+            </div>
+
+            <div class="option-box">
+                <h3>Estimated arrival</h3>
+                <p id="arrivalTime">25 minutes</p>
+            </div>
+
+            <button class="primary-btn" onclick="showScreen('restaurantDashboard')">Go to Restaurant View</button>
+            <button class="secondary-wide-btn" onclick="showScreen('driverDashboard')">Go to Driver View</button>
+            <button class="secondary-wide-btn" onclick="showScreen('home')">Back to Home</button>
+        </section>
+
+        <section id="restaurantDashboard" class="screen">
+            <button class="back-btn" onclick="showScreen('home')">← Customer Home</button>
+
+            <div class="dashboard-header">
+                <div>
+                    <h2>Restaurant Dashboard</h2>
+                    <p>Manage incoming orders. Drivers are notified when the customer places the order.</p>
+                </div>
+                <span class="online-badge">Online</span>
+            </div>
+
+            <div class="status-banner">
+                <div>
+                    <span class="banner-label">Restaurant Orders</span>
+                    <h2 id="restaurantBannerTitle">New order received!</h2>
+                    <p id="restaurantBannerText">Review the order and accept or decline it.</p>
+                </div>
+                <div class="notification-icon">🔔</div>
+            </div>
+
+            <div class="order-navigation">
+                <button class="order-nav-btn" onclick="previousRestaurantOrder()">← Previous</button>
+                <div class="order-position">
+                    Order <strong id="currentOrderNumber">1</strong> of <strong id="totalOrderNumber">3</strong>
+                </div>
+                <button class="order-nav-btn" onclick="nextRestaurantOrder()">Next →</button>
+            </div>
+
+            <div class="order-dots" id="restaurantDots"></div>
+
+            <div class="order-card" id="restaurantOrderCard">
+                <div class="order-top">
+                    <div>
+                        <h3 id="restaurantOrderId">Order #QB-1048</h3>
+                        <div class="order-number" id="restaurantOrderType">Delivery order</div>
+                        <span class="order-status" id="restaurantStatus">Waiting for acceptance</span>
+                    </div>
+                    <div class="order-time" id="restaurantOrderTime">2 min ago</div>
+                </div>
+
+                <div class="customer-box">
+                    <strong>Customer</strong>
+                    <p id="restaurantCustomerName">Professor Andriy</p>
+                    <p id="restaurantCustomerNote">Leave the order at the front door.</p>
+                </div>
+
+                <h3 class="section-heading">Order items</h3>
+                <div id="restaurantOrderItems"></div>
+
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span>Subtotal</span>
+                        <span id="restaurantSubtotal">$9.99</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Tax</span>
+                        <span id="restaurantTax">$1.30</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Order total</span>
+                        <span id="restaurantTotal">$14.28</span>
+                    </div>
+                </div>
+
+                <div class="option-box">
+                    <h3>Preparation time</h3>
+                    <select id="prepTimeSelect">
+                        <option value="15">15 minutes</option>
+                        <option value="20" selected>20 minutes</option>
+                        <option value="30">30 minutes</option>
+                    </select>
+                    <p class="small-text">When the restaurant accepts the order, the customer is notified. Drivers
+                        already received the order request.</p>
+                </div>
+
+                <div id="restaurantActionArea"></div>
+                <div class="success-message hidden" id="restaurantSuccessMessage"></div>
+            </div>
+
+            <div class="history-box">
+                <h3>Declined Order History</h3>
+                <p class="small-text">Declined orders are stored here instead of remaining in the active workflow.</p>
+                <div id="declinedHistoryList"></div>
+            </div>
+
+            <button class="secondary-wide-btn" onclick="showScreen('driverDashboard')">Go to Driver View</button>
+        </section>
+
+        <section id="driverDashboard" class="screen">
+            <button class="back-btn" onclick="showScreen('home')">← Customer Home</button>
+
+            <div class="dashboard-header">
+                <div>
+                    <h2>Driver Dashboard</h2>
+                    <p>Delivery notification appears as soon as the customer places an order.</p>
+                </div>
+                <span class="online-badge">Online</span>
+            </div>
+
+            <div class="status-banner">
+                <div>
+                    <span class="banner-label">Available Deliveries</span>
+                    <h2 id="driverBannerTitle">New delivery available!</h2>
+                    <p id="driverBannerText">Review the delivery and accept or decline it.</p>
+                </div>
+                <div class="notification-icon">🚗</div>
+            </div>
+
+            <div class="order-navigation">
+                <button class="order-nav-btn" onclick="previousDriverOrder()">← Previous</button>
+                <div class="order-position">
+                    Delivery <strong id="currentDriverOrderNumber">1</strong> of <strong
+                        id="totalDriverOrderNumber">3</strong>
+                </div>
+                <button class="order-nav-btn" onclick="nextDriverOrder()">Next →</button>
+            </div>
+
+            <div class="order-dots" id="driverDots"></div>
+
+            <div class="order-card" id="driverOrderCard">
+                <div class="order-top">
+                    <div>
+                        <h3 id="driverRestaurantName">Burger House</h3>
+                        <div class="order-number" id="driverOrderId">Order #QB-2001</div>
+                        <span class="order-status" id="driverStatus">Delivery available</span>
+                    </div>
+                    <div class="order-time" id="driverOrderTime">New</div>
+                </div>
+
+                <div class="driver-summary">
+                    <div class="summary-box">
+                        <span>Estimated earnings</span>
+                        <strong id="driverEarnings">$8.50</strong>
+                    </div>
+                    <div class="summary-box">
+                        <span>Total distance</span>
+                        <strong id="driverDistance">3.2 km</strong>
+                    </div>
+                    <div class="summary-box">
+                        <span>Estimated time</span>
+                        <strong id="driverEstimatedTime">18 min</strong>
+                    </div>
+                    <div class="summary-box">
+                        <span>Order size</span>
+                        <strong id="driverItemCount">1 item</strong>
+                    </div>
+                </div>
+
+                <div class="location-box">
+                    <div class="location-icon">📍</div>
+                    <div>
+                        <strong>Pickup</strong>
+                        <p id="driverPickupRestaurant">Burger House</p>
+                        <p id="driverPickupAddress">120 King Street West, Toronto</p>
+                    </div>
+                </div>
+
+                <div class="route-line"></div>
+
+                <div class="location-box">
+                    <div class="location-icon">🏠</div>
+                    <div>
+                        <strong>Drop-off</strong>
+                        <p id="driverCustomerName">Professor Andriy</p>
+                        <p id="driverDropoffAddress">4700 Keele St, Toronto, ON</p>
+                    </div>
+                </div>
+
+                <div class="option-box">
+                    <h3>Delivery note</h3>
+                    <p id="driverDeliveryNote">Leave the order at the front door.</p>
+                </div>
+
+                <div id="driverActionArea"></div>
+                <div class="success-message hidden" id="driverSuccessMessage"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
